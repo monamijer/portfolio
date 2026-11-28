@@ -67,6 +67,7 @@ export const PROJECTS = [
     title: 'Optimal',
     desc:  'Academic documentation platform that turns course Markdown into clean study pages, with a live table of contents, scroll tracking and dark mode.',
     tags:  ['Angular 19', 'TypeScript', 'Signals', 'Markdown'],
+	demo: 'https://monamijer.github.io/optimal',
     repo:  'https://github.com/monamijer/optimal',
     image: assetUrl('images/optimal/course.webp'),
     categories: ['web'],
