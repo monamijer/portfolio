@@ -73,7 +73,7 @@ Fork it under the MIT license, then replace the personal content: `js/data.js`, 
 
 ## Community
 
-[Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md) · [MIT License](LICENSE)
+[Contributing](CONTRIBUTING.txt) · [Code of Conduct](CODE_OF_CONDUCT.txt) · [Security Policy](SECURITY.txt) · [MIT License](LICENSE)
 
 ---
 
