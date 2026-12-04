@@ -5,7 +5,7 @@ portfolio, so the scope of contributions is narrow. Read this page first to
 avoid wasted effort.
 
 By participating you agree to follow CODE_OF_CONDUCT.txt. For security
-problems, follow SECURITY.txt instead of opening an issue.
+problems, follow SECURITY.md instead of opening an issue.
 
 WHAT IS WELCOME
 
