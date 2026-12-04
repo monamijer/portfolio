@@ -26,7 +26,7 @@ const marquee = () => {
       ];
   // Duplicate for seamless loop
   const inner = [...items, ...items]
-    .map((t, i) => `<span${t === "·" ? ' class="accent"' : ""}>${t}</span>`)
+    .map((t) => `<span${t === "·" ? ' class="accent"' : ""}>${t}</span>`)
     .join("");
   return `
     <div class="marquee-track" aria-hidden="true">
