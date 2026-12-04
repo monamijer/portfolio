@@ -1,80 +1,46 @@
-# Monami Jerome — Developer Portfolio
-
 <div align="center">
 
-**A fast, accessible, multilingual developer portfolio built without a frontend framework.**
+# Monami Jerome — Portfolio
 
-[Live Portfolio](https://monamijer.github.io/portfolio/) · [Report an Issue](https://github.com/monamijer/portfolio/issues) · [GitHub Repository](https://github.com/monamijer/portfolio)
+**A fast, accessible, six-language developer portfolio. No frontend framework.**
 
-![Last Commit](https://img.shields.io/github/last-commit/monamijer/portfolio?style=flat-square)
+[Live site](https://monamijer.github.io/portfolio/) · [Projects](https://monamijer.github.io/portfolio/projects/) · [Report an issue](https://github.com/monamijer/portfolio/issues)
+
+![Last commit](https://img.shields.io/github/last-commit/monamijer/portfolio?style=flat-square)
 ![License](https://img.shields.io/github/license/monamijer/portfolio?style=flat-square)
 ![Deploy](https://img.shields.io/github/deployments/monamijer/portfolio/github-pages?style=flat-square&label=deploy)
-![Visitors](https://komarev.com/ghpvc/?username=monamijer&repo=portfolio&style=flat-square&color=blueviolet)
 
 </div>
 
 ---
 
-## 🚀 Overview
+## Overview
 
-A personal site presenting projects, skills, a study journey and a case study of [Optimal](https://github.com/monamijer/optimal). Vanilla JavaScript, semantic HTML and modular CSS, bundled with Vite and deployed to GitHub Pages.
+The source of my personal site: projects, skills, study path, a case study of [Optimal](https://github.com/monamijer/optimal), and a downloadable CV. Vanilla JavaScript, semantic HTML and modular CSS, bundled with Vite and deployed to GitHub Pages. There are no runtime npm dependencies.
 
-## ✨ Key Features
+## Highlights
 
-- 🧭 **Clean-URL SPA** on the History API (`/about/`, `/projects/optimal/`), with a build-time prerender: one static HTML file per route, `404.html` and `sitemap.xml`.
-- 🔎 **SEO and sharing:** per-route title, description and canonical URL, JSON-LD, Open Graph / Twitter card image.
-- 🌐 **6 languages:** English, French, Swahili, Spanish, German, Lingala (English fallback).
-- ♿ **Accessibility:** WCAG 2.1 AA contrast, skip link, visible focus, focus moved to the content on navigation, `prefers-reduced-motion` support. axe-core: 0 violations.
-- 🎓 **Dynamic content:** study level computed from the current academic year; skills grouped by level and linked to projects.
-- 📄 **Downloadable CV (EN/FR)** generated as a PDF at build time (`scripts/cv.mjs`).
-- 💌 **Newsletter** through a Brevo hosted form, with honeypot, consent checkbox and a privacy notice page.
-- 📱 **PWA:** manifest and service worker; light/dark theme and reader mode.
+- **Clean URLs without a server.** A History API router (`/about/`, `/projects/`) plus a build-time prerender that emits one static HTML file per route, a `404.html` and `sitemap.xml`.
+- **Accessibility first.** WCAG 2.1 AA contrast, skip link, visible focus, focus moved to the content on navigation, `prefers-reduced-motion` support. Audited with axe-core.
+- **Six languages.** English, French, Swahili, Spanish, German and Lingala, with English fallback.
+- **SEO and sharing.** Per-route title, description and canonical URL, JSON-LD, Open Graph and Twitter cards.
+- **Generated CV.** English and French PDFs built at deploy time by `scripts/cv.mjs`.
+- **Installable.** Web manifest, service worker, light and dark themes, reader mode.
+- **Privacy-minded newsletter.** Brevo hosted form with consent checkbox, honeypot and a privacy notice page.
 
-## 🛠️ Technology Stack
+## Stack
 
-| Category      | Technologies                                |
-| ------------- | ------------------------------------------- |
-| Language      | JavaScript (ES modules), HTML5, CSS3        |
-| Build         | Vite 5, custom Node scripts (prerender, CV) |
-| Icons / fonts | Bootstrap Icons, Google Fonts               |
-| Quality       | ESLint, Prettier                            |
-| CI/CD         | GitHub Actions → GitHub Pages               |
+JavaScript (ES modules) · HTML5 · CSS3 · Vite 5 · Node scripts (prerender, CV) · ESLint · Prettier · GitHub Actions → GitHub Pages
 
-## 📁 Project Structure
+## Quick start
 
-```text
-portfolio/
-├── .github/workflows/   # Build and deploy to GitHub Pages
-├── css/style.css        # Design tokens and styles
-├── js/
-│   ├── main.js          # App bootstrap, theme, UI behaviour
-│   ├── router.js        # History API router + per-route meta
-│   ├── routes-meta.js   # SEO metadata per route
-│   ├── paths.js         # URL helpers (base path aware)
-│   ├── views.js         # Page templates
-│   ├── data.js          # Profile, skills, projects
-│   ├── studies.js       # Academic path and level calculation
-│   ├── case-studies.js  # Case study content
-│   ├── cv-content.js    # CV content (EN/FR)
-│   ├── newsletter.js    # Brevo form handling
-│   ├── privacy.js       # Privacy notice
-│   └── i18n.js          # Translations
-├── public/              # Static assets (images, icons, manifest, service worker)
-├── scripts/
-│   ├── prerender.mjs    # Static HTML per route, 404, sitemap
-│   └── cv.mjs           # PDF CV generation
-└── index.html
-```
-
-## ⚡ Getting Started
-
-Requires Node.js 20+.
+Requires Node.js 20 or later.
 
 ```bash
 git clone https://github.com/monamijer/portfolio.git
 cd portfolio
 npm ci
-npm run dev        # http://localhost:5173/portfolio/
+npm run dev    # http://localhost:5173/portfolio/
 ```
 
 | Command           | Description                                       |
@@ -83,19 +49,31 @@ npm run dev        # http://localhost:5173/portfolio/
 | `npm run build`   | Production build + prerender + CV PDFs in `dist/` |
 | `npm run preview` | Serve the production build locally                |
 | `npm run lint`    | ESLint on `js/`                                   |
-| `npm run format`  | Prettier                                          |
+| `npm run format`  | Prettier (rewrites files, review the diff)        |
 
-## 🌍 Deployment
+## Structure
 
-Deployments are manual: open **Actions > Build and deploy to GitHub Pages > Run workflow** on `main` when you want to publish. Pushes and merges do not deploy, so the deployment history only lists releases that were chosen. Pull requests only run the build. The generated CV uses the build date, so run the workflow again when the date should be refreshed.
+```text
+.github/workflows/   Build and deploy to GitHub Pages
+css/style.css        Design tokens and styles
+js/                  Router, views, data, i18n, newsletter, case studies, CV content
+public/              Icons, manifest, service worker, robots.txt
+scripts/             prerender.mjs (routes, 404, sitemap) and cv.mjs (PDF CV)
+eslint.config.mjs    ESLint 9 flat config
+index.html           Entry point
+```
 
-## 🤝 Contributing
+## Deployment
 
-Bug reports and suggestions are welcome: open an issue, or fork, branch from `main` and open a pull request.
+Deployments are manual: **Actions → Build and deploy to GitHub Pages → Run workflow** on `main`. Pushes and merges do not deploy, and pull requests only run the build. The CV carries the build date, so run the workflow again to refresh it.
 
-## 📄 License
+## Use it as a template
 
-MIT. See [LICENSE](LICENSE).
+Fork it under the MIT license, then replace the personal content: `js/data.js`, `js/cv-content.js`, `js/case-studies.js`, the translations, the images in `public/` and the metadata in `index.html` and `js/routes-meta.js`.
+
+## Community
+
+[Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md) · [MIT License](LICENSE)
 
 ---
 
@@ -114,13 +92,5 @@ MIT. See [LICENSE](LICENSE).
 ### Contribution Activity
 
 ![GitHub Streak](https://streak-stats.demolab.com?user=monamijer&hide_border=true&theme=transparent)
-
-</div>
-
----
-
-<div align="center">
-
-**Designed with simplicity, built with intention.**
 
 </div>
