@@ -1,4 +1,5 @@
 {
+  "id": "/portfolio/",
   "name": "Monami Jerome Portfolio",
   "short_name": "MJ Portfolio",
   "description": "Portfolio website of Monami Jerome, Web Developer & Designer",
@@ -10,7 +11,8 @@
   "theme_color": "#c8602a",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["portfolio", "web development", "design"],
+  "categories": ["productivity", "business"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icons/icon-192x192.png",
