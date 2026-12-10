@@ -3,7 +3,7 @@
  * Service Worker for offline support and caching.
  */
 
-const CACHE_NAME = "mj-portfolio-v2.0.0";
+const CACHE_NAME = "mj-portfolio-v2.0.1";
 const RUNTIME_CACHE = "mj-portfolio-runtime";
 const IMAGE_CACHE = "mj-portfolio-images";
 
