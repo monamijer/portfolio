@@ -25,13 +25,13 @@ function render(route) {
   const url = routeUrl(route);
   let html = template;
   html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`, "title");
-  html = swap(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${esc(description)}" />`, "description");
-  html = swap(html, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${esc(description)}" />`, "og:description");
-  html = swap(html, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${esc(description)}" />`, "twitter:description");
-  html = swap(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${esc(title)}" />`, "og:title");
-  html = swap(html, /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${esc(title)}" />`, "twitter:title");
-  html = swap(html, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${url}" />`, "canonical");
-  html = swap(html, /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${url}" />`, "og:url");
+  html = swap(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/, `<meta name="description" content="${esc(description)}" />`, "description");
+  html = swap(html, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${esc(description)}" />`, "og:description");
+  html = swap(html, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${esc(description)}" />`, "twitter:description");
+  html = swap(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${esc(title)}" />`, "og:title");
+  html = swap(html, /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${esc(title)}" />`, "twitter:title");
+  html = swap(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}" />`, "canonical");
+  html = swap(html, /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${url}" />`, "og:url");
   return html;
 }
 
@@ -47,7 +47,7 @@ writeFileSync(new URL("index.html", dist), render("/"));
 
 // 404.html: same SPA shell (renders the in-app 404 view), never indexed.
 let notFound = swap(template, /<title>[^<]*<\/title>/, "<title>Page not found · Monami Jerome</title>", "title");
-notFound = swap(notFound, /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex" />', "robots");
+notFound = swap(notFound, /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex" />', "robots");
 writeFileSync(new URL("404.html", dist), notFound);
 
 const urls = Object.keys(ROUTES)
