@@ -73,7 +73,7 @@ export const homeView = () => /* html */ `
 
   <!-- Teaser: latest projects -->
   <div class="container" style="padding-bottom: var(--space-xl)">
-    <div class="reveal" style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:var(--space-md)">
+    <div class="reveal" style="display:flex; flex-wrap:wrap; gap:var(--space-sm); justify-content:space-between; align-items:baseline; margin-bottom:var(--space-md)">
       <h2 style="font-size:clamp(1.6rem,3vw,2.5rem)" data-i18n="common.selectedWork">Selected Work</h2>
       <a href="${routeHref('/projects')}" class="btn btn-outline" style="font-size:0.7rem" data-i18n="common.allProjects">All Projects →</a>
     </div>
