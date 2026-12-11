@@ -5,6 +5,11 @@
 
 const translations = {
   en: {
+    update: {
+      message: "A new version of the site is available.",
+      reload: "Reload",
+      later: "Later",
+    },
     nav: {
       home: "Home",
       about: "About",
@@ -164,6 +169,11 @@ const translations = {
     },
   },
   fr: {
+    update: {
+      message: "Une nouvelle version du site est disponible.",
+      reload: "Actualiser",
+      later: "Plus tard",
+    },
     nav: {
       home: "Accueil",
       about: "À propos",
@@ -326,6 +336,11 @@ const translations = {
     },
   },
   sw: {
+    update: {
+      message: "Toleo jipya la tovuti linapatikana.",
+      reload: "Pakia upya",
+      later: "Baadaye",
+    },
     nav: {
       home: "Nyumbani",
       about: "Kuhusu",
@@ -484,6 +499,11 @@ portfolio: {
     },
   },
   es: {
+    update: {
+      message: "Hay una nueva versión del sitio disponible.",
+      reload: "Actualizar",
+      later: "Más tarde",
+    },
     nav: {
       home: "Inicio",
       about: "Sobre mí",
@@ -641,6 +661,11 @@ portfolio: {
     },
   },
   de: {
+    update: {
+      message: "Eine neue Version der Website ist verfügbar.",
+      reload: "Aktualisieren",
+      later: "Später",
+    },
     nav: {
       home: "Startseite",
       about: "Über mich",
