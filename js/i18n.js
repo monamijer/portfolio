@@ -824,6 +824,11 @@ portfolio: {
     },
   },
   ln: {
+    update: {
+      message: "Site ezali na version ya sika.",
+      reload: "Bongisa",
+      later: "Na nsima",
+    },
     nav: {
       home: "Ebandeli",
       about: "Ngai",

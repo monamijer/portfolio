@@ -9,7 +9,7 @@ All notable changes to this project are documented here. The format follows
 First tagged release. It covers everything since the repository started.
 
 ### Added
-- Update banner: when a new version of the site is ready, visitors choose when to reload (en, fr, es, de, sw). The service worker no longer activates itself, and the site checks for updates on tab focus and hourly.
+- Update banner: when a new version of the site is ready, visitors choose when to reload (en, fr, es, de, sw, ln). The service worker no longer activates itself, and the site checks for updates on tab focus and hourly.
 - Static site built with Vite and a History API router with clean URLs and one prerendered page per route.
 - Case study pages, including the Optimal project, and skills shown as levels linked to projects.
 - Journey section, and a downloadable CV (EN/FR) generated at build time.
@@ -24,6 +24,7 @@ First tagged release. It covers everything since the repository started.
 ### Fixed
 - No horizontal scroll on small screens (320px): project cards, the French "All projects" button and the German contact heading.
 - A relative favicon link returned a 404 on sub-pages; it is removed.
+- Link previews (Open Graph and X cards) use the real share image instead of the favicon.
 - The build failed because the prerender step required a trailing slash on void tags after the HTML validation pass.
 - Blocking issues in the first Vite deployment.
 
