@@ -3,9 +3,12 @@
  * Service Worker for offline support and caching.
  */
 
-const CACHE_NAME = "mj-portfolio-v2.1.0";
-const RUNTIME_CACHE = "mj-portfolio-runtime";
-const IMAGE_CACHE = "mj-portfolio-images";
+// The build replaces "dev" with the version of package.json (scripts/prerender.mjs), so every release
+// changes this file: browsers then see a new service worker and show the update banner.
+const VERSION = "dev";
+const CACHE_NAME = `mj-portfolio-v${VERSION}`;
+const RUNTIME_CACHE = `mj-portfolio-runtime-v${VERSION}`;
+const IMAGE_CACHE = `mj-portfolio-images-v${VERSION}`;
 
 // Assets to cache on install
 const PRECACHE_ASSETS = [
