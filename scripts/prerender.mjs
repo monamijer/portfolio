@@ -58,4 +58,11 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
 );
 
+// Stamp the service worker with the package version (see the comment in public/sw.js).
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+const swUrl = new URL("sw.js", dist);
+const sw = readFileSync(swUrl, "utf8");
+if (!sw.includes('const VERSION = "dev";')) throw new Error("prerender: VERSION placeholder not found in dist/sw.js");
+writeFileSync(swUrl, sw.replace('const VERSION = "dev";', `const VERSION = "${version}";`));
+
 console.log(`prerender: ${Object.keys(ROUTES).length} routes + 404.html + sitemap.xml (${SITE})`);
