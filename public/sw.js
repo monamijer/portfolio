@@ -3,7 +3,7 @@
  * Service Worker for offline support and caching.
  */
 
-const CACHE_NAME = "mj-portfolio-v2.0.1";
+const CACHE_NAME = "mj-portfolio-v2.1.0";
 const RUNTIME_CACHE = "mj-portfolio-runtime";
 const IMAGE_CACHE = "mj-portfolio-images";
 
@@ -17,13 +17,11 @@ const PRECACHE_ASSETS = [
 // Install event - precache assets
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => {
-        console.log("Precaching assets...");
-        return cache.addAll(PRECACHE_ASSETS);
-      })
-      .then(() => self.skipWaiting()),
+    caches.open(CACHE_NAME).then((cache) => {
+      console.log("Precaching assets...");
+      return cache.addAll(PRECACHE_ASSETS);
+    }),
+    // No skipWaiting() here: the new worker waits until the visitor accepts the update banner.
   );
 });
 

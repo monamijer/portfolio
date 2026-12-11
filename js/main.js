@@ -17,6 +17,7 @@ import {
   caseStudyView,
 } from "./views.js";
 import { i18n } from "./i18n.js";
+import { watchForUpdates } from "./pwa-update.js";
 
 /* ── Preloader ───────────────────────────────────────────────── */
 
@@ -1170,31 +1171,8 @@ if ("serviceWorker" in navigator) {
       .then((registration) => {
         console.log("Service Worker registered:", registration.scope);
 
-        /*
-         * Check for service worker updates.
-         */
-        registration.addEventListener("updatefound", () => {
-          const newWorker = registration.installing;
-
-          if (!newWorker) {
-            return;
-          }
-
-          newWorker.addEventListener("statechange", () => {
-            if (
-              newWorker.state === "installed" &&
-              navigator.serviceWorker.controller
-            ) {
-              /*
-               * A new service worker is available.
-               * Force it to activate immediately.
-               */
-              newWorker.postMessage("skipWaiting");
-
-              window.location.reload();
-            }
-          });
-        });
+        // A new version waits until the visitor chooses to reload (see pwa-update.js).
+        watchForUpdates(registration);
       })
       .catch((error) => {
         console.error("Service Worker registration failed:", error);

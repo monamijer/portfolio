@@ -1793,3 +1793,69 @@ body.reader-mode {
 
 /* Keep the footer below the fold until the view renders (no layout shift) */
 #app { min-height: 100vh; min-height: 100svh; }
+
+/* ── Update banner (new version available) ───────────────────── */
+
+.update-banner {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(32rem, calc(100% - 2rem));
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  font-family: var(--font-body);
+}
+
+.update-banner p {
+  margin: 0;
+  flex: 1 1 14rem;
+}
+
+.update-actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.update-reload,
+.update-later {
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.update-reload {
+  background: var(--accent-strong);
+  color: #fff;
+  border: 1px solid var(--accent-strong);
+}
+
+.update-later {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.update-reload:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.update-reload:focus-visible,
+.update-later:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
