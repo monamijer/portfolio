@@ -464,7 +464,7 @@ h1, h2, h3, h4, h5 {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: var(--space-md);
 }
 .project-card {
@@ -543,7 +543,8 @@ h1, h2, h3, h4, h5 {
   gap: var(--space-xl);
   align-items: start;
 }
-.contact-info h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: var(--space-md); }
+.contact-info { min-width: 0; }
+.contact-info h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: var(--space-md); overflow-wrap: break-word; hyphens: auto; }
 .contact-info p  { color: var(--muted); max-width: 38ch; margin-bottom: var(--space-md); }
 
 .contact-links { display: flex; flex-direction: column; gap: var(--space-sm); }
