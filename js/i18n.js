@@ -866,6 +866,12 @@ portfolio: {
       contact: "Bosolo",
     },
     common: {
+      formNameMin: "Nkombo esengeli kozala na bilembo 2 na moke",
+      formNameMax: "Nkombo esengeli kozala na bilembo 50 na mingi",
+      formNameChars: "Nkombo ezali na bilembo oyo ebongi te",
+      formEmail: "Koma adrɛsi ya email oyo ebongi",
+      formMessageMin: "Nsango esengeli kozala na bilembo 10 na moke",
+      formMessageMax: "Nsango esengeli kozala na bilembo 1000 na mingi",
       downloadCv: "Kozwa CV",
       caseStudy: "Etude ya projet",
       inDevelopment: "Ezali kobongisama",
