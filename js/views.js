@@ -259,6 +259,7 @@ export const contactView = () => /* html */ `
         novalidate
       >
         <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
         <input type="hidden" name="_subject" value="New message from portfolio" />
 
         <div class="form-group">
@@ -272,8 +273,9 @@ export const contactView = () => /* html */ `
             minlength="2"
             maxlength="50"
             autocomplete="name"
+            aria-describedby="name-error"
           />
-          <small class="error-message" data-error-for="name"></small>
+          <small class="error-message" id="name-error" data-error-for="name"></small>
         </div>
 
         <div class="form-group">
@@ -285,8 +287,9 @@ export const contactView = () => /* html */ `
             placeholder="" 
             required 
             autocomplete="email"
+            aria-describedby="email-error"
           />
-          <small class="error-message" data-error-for="email"></small>
+          <small class="error-message" id="email-error" data-error-for="email"></small>
         </div>
 
         <div class="form-group">
@@ -299,8 +302,9 @@ export const contactView = () => /* html */ `
             required 
             minlength="10"
             maxlength="1000"
+            aria-describedby="message-error"
           ></textarea>
-          <small class="error-message" data-error-for="message"></small>
+          <small class="error-message" id="message-error" data-error-for="message"></small>
           <small class="char-counter" data-char-for="message"></small>
         </div>
 
@@ -308,7 +312,7 @@ export const contactView = () => /* html */ `
           <i class="bi bi-send"></i> <span data-i18n="common.sendMessage">Send Message</span>
         </button>
 
-        <div class="form-feedback" id="formFeedback"></div>
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
       </form>
 
     </div>

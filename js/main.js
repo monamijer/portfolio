@@ -590,6 +590,11 @@ function setupProjectFilters() {
 
 /* ── Form Validation ─────────────────────────────────────────── */
 
+let contactRevalidate = null;
+// One permanent listener: the global languageChanged handler below re-initialises the form while the
+// event is still being dispatched, so a listener removed and re-added there would be skipped.
+document.addEventListener("languageChanged", () => contactRevalidate?.());
+
 function setupFormValidation() {
   const form = document.getElementById("contactForm");
 
@@ -604,15 +609,15 @@ function setupFormValidation() {
       validators: [
         {
           validate: (value) => value.length >= 2,
-          message: "Name must be at least 2 characters",
+          messageKey: "common.formNameMin",
         },
         {
           validate: (value) => value.length <= 50,
-          message: "Name must be less than 50 characters",
+          messageKey: "common.formNameMax",
         },
         {
-          validate: (value) => /^[a-zA-Z\s'-]+$/.test(value),
-          message: "Name contains invalid characters",
+          validate: (value) => /^[\p{L}\p{M}\s'’.-]+$/u.test(value),
+          messageKey: "common.formNameChars",
         },
       ],
     },
@@ -623,7 +628,7 @@ function setupFormValidation() {
       validators: [
         {
           validate: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
-          message: "Please enter a valid email address",
+          messageKey: "common.formEmail",
         },
       ],
     },
@@ -634,11 +639,11 @@ function setupFormValidation() {
       validators: [
         {
           validate: (value) => value.length >= 10,
-          message: "Message must be at least 10 characters",
+          messageKey: "common.formMessageMin",
         },
         {
           validate: (value) => value.length <= 1000,
-          message: "Message must be less than 1000 characters",
+          messageKey: "common.formMessageMax",
         },
       ],
     },
@@ -659,7 +664,7 @@ function setupFormValidation() {
     for (const validator of field.validators) {
       if (!validator.validate(value)) {
         isValid = false;
-        errorMessage = validator.message;
+        errorMessage = i18n.t(validator.messageKey);
         break;
       }
     }
@@ -671,6 +676,7 @@ function setupFormValidation() {
     if (isValid) {
       field.element.classList.add("valid");
       field.element.classList.remove("invalid");
+      field.element.removeAttribute("aria-invalid");
 
       if (errorElement) {
         errorElement.textContent = "";
@@ -679,6 +685,7 @@ function setupFormValidation() {
     } else {
       field.element.classList.remove("valid");
       field.element.classList.add("invalid");
+      field.element.setAttribute("aria-invalid", "true");
 
       if (errorElement) {
         errorElement.textContent = errorMessage;
@@ -740,6 +747,15 @@ function setupFormValidation() {
   });
 
   updateCharCounter();
+
+  // A visible error is rewritten when the language changes (see the listener at the top of this section).
+  contactRevalidate = () => {
+    Object.keys(fields).forEach((fieldName) => {
+      if (fields[fieldName].element?.classList.contains("invalid")) {
+        validateField(fieldName);
+      }
+    });
+  };
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1069,7 +1085,6 @@ window.addEventListener("route:changed", ({ detail }) => {
   /*
    * Re-initialize page-specific functionality.
    */
-  wireContactForm();
 
   updateScrollProgress();
   updateBackToTop();
@@ -1158,10 +1173,6 @@ if (initialPath === "/") {
  * Intercept the contact form to show inline feedback
  * without a page reload.
  */
-function wireContactForm() {
-  return;
-}
-
 /* ── Service Worker Registration ─────────────────────────────── */
 
 if ("serviceWorker" in navigator) {
