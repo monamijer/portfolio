@@ -10,6 +10,20 @@ const CACHE_NAME = `mj-portfolio-v${VERSION}`;
 const RUNTIME_CACHE = `mj-portfolio-runtime-v${VERSION}`;
 const IMAGE_CACHE = `mj-portfolio-images-v${VERSION}`;
 
+// Keep only complete, successful responses: a 404/500 page or a partial (206) response must never be
+// replayed offline. The write is tied to the event so the browser cannot stop the worker mid-write.
+function remember(event, cacheName, request, response) {
+  if (response.status !== 200) return;
+
+  const copy = response.clone();
+  event.waitUntil(
+    caches
+      .open(cacheName)
+      .then((cache) => cache.put(request, copy))
+      .catch(() => {}),
+  );
+}
+
 // Assets to cache on install
 const PRECACHE_ASSETS = [
   "/portfolio/",
@@ -58,11 +72,8 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(event.request.url);
 
-  // Skip cross-origin requests
+  // Skip cross-origin requests (this also leaves the formsubmit.co form post alone)
   if (url.origin !== self.location.origin) return;
-
-  // Skip form submissions
-  if (url.pathname.includes("formsubmit.co")) return;
 
   // For CSS and JS files - network first, fallback to cache
   if (
@@ -72,11 +83,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          // Cache the fresh version
-          const responseClone = response.clone();
-          caches.open(RUNTIME_CACHE).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
+          remember(event, RUNTIME_CACHE, event.request, response);
           return response;
         })
         .catch(() => {
@@ -96,12 +103,7 @@ self.addEventListener("fetch", (event) => {
         }
 
         return fetch(event.request).then((response) => {
-          if (response.status === 200) {
-            const responseClone = response.clone();
-            caches.open(IMAGE_CACHE).then((cache) => {
-              cache.put(event.request, responseClone);
-            });
-          }
+          remember(event, IMAGE_CACHE, event.request, response);
           return response;
         });
       }),
@@ -114,10 +116,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const responseClone = response.clone();
-          caches.open(RUNTIME_CACHE).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
+          remember(event, RUNTIME_CACHE, event.request, response);
           return response;
         })
         .catch(() => {
@@ -134,12 +133,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((cachedResponse) => {
       const fetchPromise = fetch(event.request)
         .then((response) => {
-          if (response.status === 200) {
-            const responseClone = response.clone();
-            caches.open(RUNTIME_CACHE).then((cache) => {
-              cache.put(event.request, responseClone);
-            });
-          }
+          remember(event, RUNTIME_CACHE, event.request, response);
           return response;
         })
         .catch(() => {
