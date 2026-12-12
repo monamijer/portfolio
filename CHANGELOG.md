@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-12
+
+### Changed
+- The preloader follows the real page load (500 ms minimum, 3 s maximum) instead of random steps, and is skipped for the rest of the session and for visitors who prefer reduced motion.
+
+### Fixed
+- Contact form: names with accents (such as Jérôme) are accepted.
+- Contact form: validation messages are translated (en, fr, es, de, sw, ln) and rewritten when the language changes. The Swahili and Lingala wording is provisional and awaits a native read.
+- Contact form: fields expose `aria-invalid` and `aria-describedby`, and the sent/failed message is announced to screen readers. A hidden honeypot field reduces spam.
+- Without JavaScript, the preloader no longer covers the page.
+- Service worker: a failed response (404 or 500) is no longer cached and replayed offline.
+
+### Removed
+- An unused `wireContactForm()` function and an unreachable `formsubmit.co` check in the service worker.
+
 ## [2.1.0] - 2026-12-11
 
 First tagged release. It covers everything since the repository started.
