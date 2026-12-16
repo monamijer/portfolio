@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "local":"vite --host",
     "build": "vite build && node scripts/prerender.mjs && node scripts/cv.mjs",
     "preview": "vite preview",
     "lint": "eslint js/",

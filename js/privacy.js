@@ -14,7 +14,7 @@ export const privacyView = () => /* html */ `
 
     <section class="reveal">
       <h2 data-i18n="privacy.newsletterTitle">Newsletter</h2>
-      <p data-i18n="privacy.newsletterText">If you subscribe, your email address is stored by Brevo, my email service provider based in France, only to send you the newsletter. Your consent is the legal basis. I never sell or share your address.</p>
+      <p data-i18n="privacy.newsletterText">If you subscribe, your email address is stored by Brevo, my email service provider based in France, only to send you the newsletter. Your consent is the legal basis. I never sell or share your address and any information typing in the form.</p>
     </section>
 
     <section class="reveal">
