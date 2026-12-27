@@ -1,13 +1,9 @@
-/**
- * newsletter.js
- * Newsletter signup posting to the Brevo hosted-form endpoint.
- *
- * Brevo's own embed script sends a multipart POST to the form action with
- * "?isAjax=1" and reads a JSON reply ({ success, message, errors }).
- * This module does the same, so the form keeps the site's look and i18n.
- */
+// Newsletter signup posting to the Brevo hosted-form endpoint.
+// Brevo's own embed script sends a multipart POST to the form action with
+// "?isAjax=1" and reads a JSON reply ({ success, message, errors }).
+// This module does the same, so the form keeps the site's look and i18n.
 
-import { i18n } from "./i18n.js";
+import { i18n } from "../i18n/index.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

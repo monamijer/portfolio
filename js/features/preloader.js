@@ -33,11 +33,9 @@ function hidePreloader() {
   }
 }
 
-/*
- * The bar follows real elapsed time and the page's load event instead of random steps: it stays
- * up for a short minimum (no flash), ends as soon as the page is loaded, and never longer than the
- * maximum. Visitors who already saw it in this session, or who prefer reduced motion, skip it.
- */
+// The bar follows real elapsed time and the page's load event instead of random steps: it stays
+// up for a short minimum (no flash), ends as soon as the page is loaded, and never longer than the
+// maximum. Visitors who already saw it in this session, or who prefer reduced motion, skip it.
 const PRELOADER_MIN_MS = 500;
 const PRELOADER_MAX_MS = 3000;
 

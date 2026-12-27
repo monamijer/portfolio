@@ -7,7 +7,7 @@
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { ROUTES, SITE, routeUrl } from "../js/routes-meta.js";
+import { ROUTES, SITE, routeUrl } from "../js/core/routes-meta.js";
 
 const dist = new URL("../dist/", import.meta.url);
 const template = readFileSync(new URL("index.html", dist), "utf8");

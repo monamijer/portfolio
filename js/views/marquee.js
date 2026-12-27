@@ -1,4 +1,4 @@
-/* ── Shared marquee strip ────────────────────────────────────── */
+// Shared marquee strip
 export const marquee = () => {
   const items = [
     "Web Development",

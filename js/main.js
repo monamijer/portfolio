@@ -1,12 +1,9 @@
-/**
- * main.js
- * Application bootstrap: routing, feature initialisation and page lifecycle.
- */
-import { Router } from "./router.js";
-import { currentRoute, assetUrl } from "./paths.js";
-import { setupNewsletter } from "./newsletter.js";
-import { privacyView } from "./privacy.js";
-import { CASE_STUDIES } from "./case-studies.js";
+// Application bootstrap: routing, feature initialisation and page lifecycle.
+import { Router } from "./core/router.js";
+import { currentRoute, assetUrl } from "./core/paths.js";
+import { setupNewsletter } from "./features/newsletter.js";
+import { privacyView } from "./views/privacy.js";
+import { CASE_STUDIES } from "./content/case-studies.js";
 import {
   homeView,
   aboutView,
@@ -14,8 +11,8 @@ import {
   contactView,
   notFoundView,
   caseStudyView,
-} from "./views.js";
-import { i18n } from "./i18n.js";
+} from "./views/index.js";
+import { i18n } from "./i18n/index.js";
 import { initPreloader } from "./features/preloader.js";
 import { setupTypingEffect, stopTypingEffect } from "./features/typing-effect.js";
 import { initScrollEffects, updateScrollEffects } from "./features/scroll-effects.js";
@@ -68,26 +65,19 @@ function updateCvLinks() {
 window.addEventListener("route:changed", ({ detail }) => {
   const currentPath = detail?.path || "/";
 
-  /*
-   * If we are leaving the home page, cancel any active
-   * typing animation.
-   */
+  // If we are leaving the home page, cancel any active
+  // typing animation.
   if (currentPath !== "/") {
     stopTypingEffect();
   }
 
-  /*
-   * Apply translations to the current DOM.
-   *
-   * This must happen before starting the typing effect so
-   * the typing animation uses the current language.
-   */
+  // Apply translations to the current DOM.
+  // This must happen before starting the typing effect so
+  // the typing animation uses the current language.
   i18n.applyTranslations();
   updateCvLinks();
 
-  /*
-   * Re-initialize page-specific functionality.
-   */
+  // Re-initialize page-specific functionality.
 
   updateScrollEffects();
 
@@ -95,17 +85,13 @@ window.addEventListener("route:changed", ({ detail }) => {
   setupProjectFilters();
   setupFormValidation();
 
-  /*
-   * Home page:
-   *
-   * Every time the home route is entered, create a fresh
-   * typing animation.
-   *
-   * This handles:
-   * - initial home page load
-   * - returning to home from another page
-   * - changing language while on the home page
-   */
+  // Home page:
+  // Every time the home route is entered, create a fresh
+  // typing animation.
+  // This handles:
+  // initial home page load
+  // returning to home from another page
+  // changing language while on the home page
   if (currentPath === "/") {
     setupTypingEffect();
   }

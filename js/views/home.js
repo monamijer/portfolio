@@ -1,10 +1,10 @@
-import { PROFILE, PROJECTS } from "../data.js";
-import { routeHref } from "../paths.js";
+import { PROFILE, PROJECTS } from "../content/data.js";
+import { routeHref } from "../core/paths.js";
 import { marquee } from "./marquee.js";
 import { projectCard } from "./project-card.js";
 
-/* ── HOME ───────────────────────────────────────────────────── */
-export const homeView = () => /* html */ `
+// HOME
+export const homeView = () => `
   <div class="container page">
     <section class="home-hero">
 

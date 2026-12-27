@@ -1,9 +1,6 @@
-/**
- * cv-content.js
- * Content of the downloadable CV (English and French), built from the same
- * data as the site so it never drifts. Pure module: used by scripts/cv.mjs
- * at build time. Studies come from studies.js, so the level is always current.
- */
+// Content of the downloadable CV (English and French), built from the same
+// data as the site so it never drifts. Pure module: used by scripts/cv.mjs
+// at build time. Studies come from studies.js, so the level is always current.
 
 import { PROFILE, PROJECTS, SKILL_GROUPS, KEY_PROJECTS } from "./data.js";
 import { studyStatus } from "./studies.js";

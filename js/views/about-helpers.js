@@ -1,9 +1,9 @@
-import { PROJECTS } from "../data.js";
-import { routeHref } from "../paths.js";
-import { studyStatus } from "../studies.js";
+import { PROJECTS } from "../content/data.js";
+import { routeHref } from "../core/paths.js";
+import { studyStatus } from "../content/studies.js";
 
-/* ── Helper functions ───────────────────────────────────────── */
-/* ── Journey helpers ────────────────────────────────────────── */
+// Helper functions
+// Journey helpers
 export function studyLine() {
   const { level, field } = studyStatus();
   return `${level} · ${field}`;

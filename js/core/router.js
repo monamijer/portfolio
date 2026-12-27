@@ -1,35 +1,30 @@
-/**
- * router.js
- * Lightweight History API router (clean URLs under Vite's base path).
- * Maps "/path" → view render function. Legacy "#/path" URLs are redirected.
- */
+// Lightweight History API router (clean URLs under Vite's base path).
+// Maps "/path" → view render function. Legacy "#/path" URLs are redirected.
 
 import { BASE, currentRoute, routeHref } from "./paths.js";
 import { ROUTES, routeUrl } from "./routes-meta.js";
 
 export class Router {
-  /** @type {{ [path: string]: () => string }} */
+  // @type {{ [path: string]: () => string }}
   #routes = {};
   #started = false;
 
-  /** @param {HTMLElement} outlet – DOM node where views are injected */
+  // @param {HTMLElement} outlet – DOM node where views are injected
   constructor(outlet) {
     this.outlet = outlet;
     window.addEventListener("popstate", () => this.#resolve());
     document.addEventListener("click", (event) => this.#onClick(event));
   }
 
-  /**
-   * Register a route.
-   * @param {string}   path   - e.g. '/' or '/about'
-   * @param {Function} render - returns an HTML string
-   */
+  // Register a route.
+  // @param {string}   path   - e.g. '/' or '/about'
+  // @param {Function} render - returns an HTML string
   on(path, render) {
     this.#routes[path] = render;
     return this; // chainable
   }
 
-  /** Start the router (call once after all routes are registered). */
+  // Start the router (call once after all routes are registered).
   start() {
     // Old shared links like ".../portfolio/#/about" → ".../portfolio/about/"
     const legacy = window.location.hash.match(/^#(\/.*)$/);
@@ -40,7 +35,7 @@ export class Router {
     this.#resolve();
   }
 
-  /** Navigate to a route without a full page load. */
+  // Navigate to a route without a full page load.
   navigate(path) {
     if (path === currentRoute()) {
       window.scrollTo({ top: 0 });
@@ -50,7 +45,7 @@ export class Router {
     this.#resolve();
   }
 
-  /** Turn clicks on internal route links into client-side navigation. */
+  // Turn clicks on internal route links into client-side navigation.
   #onClick(event) {
     if (
       event.defaultPrevented ||
@@ -78,7 +73,7 @@ export class Router {
     this.navigate(route);
   }
 
-  /** Update <title>, description and canonical for the current route. */
+  // Update <title>, description and canonical for the current route.
   #applyMeta(path) {
     const meta = ROUTES[path];
     if (!meta) {

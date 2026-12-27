@@ -1,7 +1,7 @@
-import { PROFILE } from "../data.js";
+import { PROFILE } from "../content/data.js";
 
-/* ── CONTACT ────────────────────────────────────────────────── */
-export const contactView = () => /* html */ `
+// CONTACT
+export const contactView = () => `
   <div class="container page">
     <div class="contact-grid">
 

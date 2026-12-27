@@ -1,4 +1,4 @@
-import { assetUrl } from './paths.js';
+import { assetUrl } from '../core/paths.js';
 
 export const PROFILE = {
   name:       'Monami Jerome',

@@ -1,6 +1,6 @@
-import { routeHref } from "../paths.js";
+import { routeHref } from "../core/paths.js";
 
-/* ── Shared project card component ──────────────────────────── */
+// Shared project card component
 export function projectCard(
   { key, title, desc, tags, demo, repo, emoji, image, slug, status, categories = ["web"] },
   index,
@@ -29,7 +29,7 @@ export function projectCard(
     ? ` reveal reveal-delay-${Math.min(index + 1, 5)}`
     : "";
 
-  return /* html */ `
+  return `
     <article class="project-card${revealClass}" data-categories="${categories.join(",")}">
       <div class="project-thumb">${thumb}${
         status
