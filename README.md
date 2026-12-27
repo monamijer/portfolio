@@ -73,7 +73,7 @@ Fork it under the MIT license, then replace the personal content: `js/content/da
 
 ## Community
 
-[Contributing](CONTRIBUTING.txt) · [Code of Conduct](CODE_OF_CONDUCT.txt) · [Security Policy](SECURITY.md) · [MIT License](https://img.shields.io/github/license/monamijer/portfolio?style=flat-square)
+[Contributing](.github/CONTRIBUTING) · [Code of Conduct](.github/CODE_OF_CONDUCT) · [Security Policy](.github/SECURITY) · [Accessibility](.github/ACCESSIBILITY) · [MIT License](LICENSE)
 
 ---
 

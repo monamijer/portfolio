@@ -4,8 +4,8 @@ Thanks for taking the time to look at this project. This is a personal
 portfolio, so the scope of contributions is narrow. Read this page first to
 avoid wasted effort.
 
-By participating you agree to follow CODE_OF_CONDUCT.txt. For security
-problems, follow SECURITY.md instead of opening an issue.
+By participating you agree to follow CODE_OF_CONDUCT. For security
+problems, follow SECURITY instead of opening an issue.
 
 WHAT IS WELCOME
 
@@ -43,7 +43,7 @@ Requires Node.js 20 or later.
     npm run dev    # http://localhost:5173/portfolio/
 
 The site is served under the /portfolio/ base path. Use the helpers in
-js/paths.js for URLs and assets instead of hard-coded absolute paths.
+js/core/paths.js for URLs and assets instead of hard-coded absolute paths.
 
 MAKE A CHANGE
 
@@ -51,7 +51,7 @@ MAKE A CHANGE
    fix/focus-ring-contact.
 2. Keep the change small and focused on one problem.
 3. Follow the existing style: vanilla JavaScript with ES modules, no framework.
-4. For text, add the key to EVERY language object in js/i18n.js. English is the
+4. For text, add the key to EVERY language object in js/i18n/locales/. English is the
    fallback.
 5. For interface changes, check keyboard navigation, contrast, and the light
    and dark themes.
@@ -91,6 +91,6 @@ does not publish immediately.
 USE THIS PROJECT AS A TEMPLATE
 
 You may fork it to build your own site under the MIT license (see LICENSE).
-Please replace the personal content before publishing: js/data.js,
-js/cv-content.js, js/case-studies.js, the translations, the images in public/,
-and the metadata in index.html and js/routes-meta.js.
+Please replace the personal content before publishing: js/content/data.js,
+js/content/cv-content.js, js/content/case-studies.js, the translations, the images in public/,
+and the metadata in index.html and js/core/routes-meta.js.
