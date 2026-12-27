@@ -1,0 +1,45 @@
+/* =============================================================
+   DESIGN TOKENS
+   ============================================================= */
+:root {
+  /* Palette — light mode */
+  --bg:        #f5f3ee;
+  --surface:   #eceae4;
+  --text:      #1a1814;
+  --muted:     #6b6760;
+  --accent:    #c8602a;   /* warm terracotta (decorative use) */
+  --accent-text:   #a8481b; /* AA on light surfaces */
+  --accent-strong: #a8481b; /* AA behind white text */
+  --accent-2:  #3a5a40;   /* deep forest */
+  --border:    rgba(26, 24, 20, 0.1);
+
+  /* Typography */
+  --font-display: 'Nunito', sans-serif;
+  --font-body:    'Source Sans 3', sans-serif;
+
+  /* Spacing scale */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  8rem;
+
+  /* Layout */
+  --max-w: 1100px;
+  --nav-h: 64px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur:  0.3s;
+}
+
+/* Dark mode overrides */
+[data-theme="dark"] {
+  --accent-text: #e5834f; /* AA on dark surfaces */
+  --bg:      #141210;
+  --surface: #1e1c1a;
+  --text:    #f0ede8;
+  --muted:   #8a8680;
+  --border:  rgba(240, 237, 232, 0.1);
+}
+

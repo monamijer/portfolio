@@ -1,0 +1,18 @@
+/* =============================================================
+   FOOTER
+   ============================================================= */
+#footer {
+  padding: var(--space-md) clamp(1.5rem, 5vw, 3rem);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.footer-social { display: flex; gap: var(--space-sm); }
+.footer-social a { font-size: 1rem; transition: color var(--dur) var(--ease); }
+.footer-social a:hover { color: var(--accent-text); }
+
