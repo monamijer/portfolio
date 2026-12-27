@@ -73,7 +73,7 @@ Fork it under the MIT license, then replace the personal content: `js/content/da
 
 ## Community
 
-[Contributing](.github/CONTRIBUTING.md) · [Code of Conduct](.github/CODE_OF_CONDUCT.md) · [Security Policy](.github/SECURITY.md) · [Accessibility](.github/ACCESSIBILITY.md) · [MIT License](LICENSE)
+[Contributing](.github/CONTRIBUTING) · [Code of Conduct](.github/CODE_OF_CONDUCT) · [Security Policy](.github/SECURITY) · [Accessibility](.github/ACCESSIBILITY) · [MIT License](LICENSE)
 
 ---
 

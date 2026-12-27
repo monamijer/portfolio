@@ -1,13 +1,13 @@
-# Contributing
+CONTRIBUTING
 
 Thanks for taking the time to look at this project. This is a personal
 portfolio, so the scope of contributions is narrow. Read this page first to
 avoid wasted effort.
 
-By participating you agree to follow CODE_OF_CONDUCT.md. For security
-problems, follow SECURITY.md instead of opening an issue.
+By participating you agree to follow CODE_OF_CONDUCT. For security
+problems, follow SECURITY instead of opening an issue.
 
-## What is welcome
+WHAT IS WELCOME
 
 - Bug reports: broken layout, broken links, wrong behavior in a specific
   browser.
@@ -16,7 +16,7 @@ problems, follow SECURITY.md instead of opening an issue.
 - Translation fixes in Swahili, Lingala, Spanish, German, or French.
 - Performance, build, or tooling improvements with a clear measurable benefit.
 
-## What is not accepted
+WHAT IS NOT ACCEPTED
 
 - Changes to personal content: bio, projects, skills, photo, CV text, or case
   studies.
@@ -24,7 +24,7 @@ problems, follow SECURITY.md instead of opening an issue.
   if you think one is justified.
 - Large refactors without a prior discussion.
 
-## Report a bug
+REPORT A BUG
 
 Open an issue at https://github.com/monamijer/portfolio/issues/new with:
 
@@ -33,7 +33,7 @@ Open an issue at https://github.com/monamijer/portfolio/issues/new with:
 3. Your browser, operating system, and device.
 4. A screenshot if the problem is visual.
 
-## Set up the project
+SET UP THE PROJECT
 
 Requires Node.js 20 or later.
 
@@ -45,7 +45,7 @@ Requires Node.js 20 or later.
 The site is served under the /portfolio/ base path. Use the helpers in
 js/core/paths.js for URLs and assets instead of hard-coded absolute paths.
 
-## Make a change
+MAKE A CHANGE
 
 1. Fork the repository and create a branch from "main", for example
    fix/focus-ring-contact.
@@ -59,7 +59,7 @@ js/core/paths.js for URLs and assets instead of hard-coded absolute paths.
    consistently across the code base, so unrelated whitespace changes make the
    review harder.
 
-## Check before you open a pull request
+CHECK BEFORE YOU OPEN A PULL REQUEST
 
     npm run lint     # ESLint on js/
     npm run build    # production build, prerender, CV PDFs
@@ -68,7 +68,7 @@ js/core/paths.js for URLs and assets instead of hard-coded absolute paths.
 The pull request workflow runs "npm run build". A pull request that does not
 build will not be reviewed.
 
-## Commit messages
+COMMIT MESSAGES
 
 Use Conventional Commits (https://www.conventionalcommits.org/):
 type(scope): summary, in the imperative mood. Example:
@@ -77,7 +77,7 @@ type(scope): summary, in the imperative mood. Example:
 
 Common types: feat, fix, docs, style, refactor, perf, build, ci, chore.
 
-## Open a pull request
+OPEN A PULL REQUEST
 
 - Target the "main" branch.
 - Explain what changed and why. Link the related issue.
@@ -88,7 +88,7 @@ Common types: feat, fix, docs, style, refactor, perf, build, ci, chore.
 The maintainer deploys the site manually after merging. A merged pull request
 does not publish immediately.
 
-## Use this project as a template
+USE THIS PROJECT AS A TEMPLATE
 
 You may fork it to build your own site under the MIT license (see LICENSE).
 Please replace the personal content before publishing: js/content/data.js,
