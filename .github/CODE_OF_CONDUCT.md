@@ -1,9 +1,9 @@
-CODE OF CONDUCT
+# Code of conduct
 
 This project is a personal portfolio, and its issue tracker is a small public
 space. Keep it purposeful and useful.
 
-EXPECTED BEHAVIOR
+## Expected behavior
 
 - Be kind and assume good faith.
 - Give feedback on the work, not the person.
@@ -11,7 +11,7 @@ EXPECTED BEHAVIOR
 - Use English or French in issues and pull requests so the maintainer can
   respond.
 
-UNACCEPTABLE BEHAVIOR
+## Unacceptable behavior
 
 - Harassment, insults, threats, or personal attacks.
 - Discrimination based on origin, language, nationality, gender, sexuality,
@@ -20,13 +20,13 @@ UNACCEPTABLE BEHAVIOR
 - Publishing someone else's private information.
 - Spam, self-promotion, or advertising unrelated to the project.
 
-SCOPE
+## Scope
 
 This applies to the issues, pull requests, comments, and any other space of
 this repository. It also applies when someone represents the project
 elsewhere.
 
-ENFORCEMENT
+## Enforcement
 
 Report a problem by email to monamijer2005@gmail.com with the subject
 "[Conduct] portfolio". Include links or screenshots when possible. Reports are
@@ -39,7 +39,7 @@ offence, and a permanent block for threats, harassment, or repeated violations.
 If the report concerns the maintainer, contact GitHub Support:
 https://support.github.com/contact/report-abuse
 
-ATTRIBUTION
+## Attribution
 
 Adapted from the Contributor Covenant, version 2.1, which is licensed under
 CC BY 4.0.

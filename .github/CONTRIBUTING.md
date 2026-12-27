@@ -1,13 +1,13 @@
-CONTRIBUTING
+# Contributing
 
 Thanks for taking the time to look at this project. This is a personal
 portfolio, so the scope of contributions is narrow. Read this page first to
 avoid wasted effort.
 
-By participating you agree to follow CODE_OF_CONDUCT.txt. For security
+By participating you agree to follow CODE_OF_CONDUCT.md. For security
 problems, follow SECURITY.md instead of opening an issue.
 
-WHAT IS WELCOME
+## What is welcome
 
 - Bug reports: broken layout, broken links, wrong behavior in a specific
   browser.
@@ -16,7 +16,7 @@ WHAT IS WELCOME
 - Translation fixes in Swahili, Lingala, Spanish, German, or French.
 - Performance, build, or tooling improvements with a clear measurable benefit.
 
-WHAT IS NOT ACCEPTED
+## What is not accepted
 
 - Changes to personal content: bio, projects, skills, photo, CV text, or case
   studies.
@@ -24,7 +24,7 @@ WHAT IS NOT ACCEPTED
   if you think one is justified.
 - Large refactors without a prior discussion.
 
-REPORT A BUG
+## Report a bug
 
 Open an issue at https://github.com/monamijer/portfolio/issues/new with:
 
@@ -33,7 +33,7 @@ Open an issue at https://github.com/monamijer/portfolio/issues/new with:
 3. Your browser, operating system, and device.
 4. A screenshot if the problem is visual.
 
-SET UP THE PROJECT
+## Set up the project
 
 Requires Node.js 20 or later.
 
@@ -43,15 +43,15 @@ Requires Node.js 20 or later.
     npm run dev    # http://localhost:5173/portfolio/
 
 The site is served under the /portfolio/ base path. Use the helpers in
-js/paths.js for URLs and assets instead of hard-coded absolute paths.
+js/core/paths.js for URLs and assets instead of hard-coded absolute paths.
 
-MAKE A CHANGE
+## Make a change
 
 1. Fork the repository and create a branch from "main", for example
    fix/focus-ring-contact.
 2. Keep the change small and focused on one problem.
 3. Follow the existing style: vanilla JavaScript with ES modules, no framework.
-4. For text, add the key to EVERY language object in js/i18n.js. English is the
+4. For text, add the key to EVERY language object in js/i18n/locales/. English is the
    fallback.
 5. For interface changes, check keyboard navigation, contrast, and the light
    and dark themes.
@@ -59,7 +59,7 @@ MAKE A CHANGE
    consistently across the code base, so unrelated whitespace changes make the
    review harder.
 
-CHECK BEFORE YOU OPEN A PULL REQUEST
+## Check before you open a pull request
 
     npm run lint     # ESLint on js/
     npm run build    # production build, prerender, CV PDFs
@@ -68,7 +68,7 @@ CHECK BEFORE YOU OPEN A PULL REQUEST
 The pull request workflow runs "npm run build". A pull request that does not
 build will not be reviewed.
 
-COMMIT MESSAGES
+## Commit messages
 
 Use Conventional Commits (https://www.conventionalcommits.org/):
 type(scope): summary, in the imperative mood. Example:
@@ -77,7 +77,7 @@ type(scope): summary, in the imperative mood. Example:
 
 Common types: feat, fix, docs, style, refactor, perf, build, ci, chore.
 
-OPEN A PULL REQUEST
+## Open a pull request
 
 - Target the "main" branch.
 - Explain what changed and why. Link the related issue.
@@ -88,9 +88,9 @@ OPEN A PULL REQUEST
 The maintainer deploys the site manually after merging. A merged pull request
 does not publish immediately.
 
-USE THIS PROJECT AS A TEMPLATE
+## Use this project as a template
 
 You may fork it to build your own site under the MIT license (see LICENSE).
-Please replace the personal content before publishing: js/data.js,
-js/cv-content.js, js/case-studies.js, the translations, the images in public/,
-and the metadata in index.html and js/routes-meta.js.
+Please replace the personal content before publishing: js/content/data.js,
+js/content/cv-content.js, js/content/case-studies.js, the translations, the images in public/,
+and the metadata in index.html and js/core/routes-meta.js.
