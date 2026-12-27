@@ -3,8 +3,8 @@ import { routeHref } from "../paths.js";
 import { marquee } from "./marquee.js";
 import { projectCard } from "./project-card.js";
 
-/* ── HOME ───────────────────────────────────────────────────── */
-export const homeView = () => /* html */ `
+// HOME
+export const homeView = () => `
   <div class="container page">
     <section class="home-hero">
 

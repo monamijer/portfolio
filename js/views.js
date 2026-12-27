@@ -1,7 +1,5 @@
-/**
- * views.js
- * Each exported function returns an HTML string for a route.
- */
+// views.js
+// Each exported function returns an HTML string for a route.
 
 export { homeView } from "./views/home.js";
 export { aboutView } from "./views/about.js";

@@ -1,7 +1,7 @@
 import { routeHref } from "../paths.js";
 
-/* ── 404 NOT FOUND ──────────────────────────────────────────── */
-export const notFoundView = () => /* html */ `
+// 404 NOT FOUND
+export const notFoundView = () => `
   <div class="container page not-found-page">
     <div class="not-found-content reveal reveal-scale">
       <div class="not-found-code">404</div>

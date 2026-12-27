@@ -3,8 +3,8 @@ import { routeHref, assetUrl } from "../paths.js";
 import { studyStatus } from "../studies.js";
 import { studyLine, projectChip, skillItem, getServiceKey } from "./about-helpers.js";
 
-/* ── ABOUT ──────────────────────────────────────────────────── */
-export const aboutView = () => /* html */ `
+// ABOUT
+export const aboutView = () => `
   <div class="container page">
     <div class="about-grid">
 

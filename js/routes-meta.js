@@ -1,8 +1,6 @@
-/**
- * routes-meta.js
- * Per-route SEO metadata. Pure data (no Vite APIs) so that both the browser
- * router and the Node prerender script (scripts/prerender.mjs) can import it.
- */
+// routes-meta.js
+// Per-route SEO metadata. Pure data (no Vite APIs) so that both the browser
+// router and the Node prerender script (scripts/prerender.mjs) can import it.
 
 export const SITE = "https://monamijer.github.io/portfolio/";
 
@@ -39,6 +37,6 @@ export const ROUTES = {
   },
 };
 
-/** Absolute public URL of a route: "/about" → ".../portfolio/about/". */
+// Absolute public URL of a route: "/about" → ".../portfolio/about/".
 export const routeUrl = (route) =>
   route === "/" ? SITE : `${SITE}${route.replace(/^\//, "")}/`;

@@ -1,11 +1,9 @@
-/**
- * privacy.js
- * Privacy notice view (route: /privacy). Texts live in i18n.js.
- */
+// privacy.js
+// Privacy notice view (route: /privacy). Texts live in i18n.js.
 
 import { routeHref } from "./paths.js";
 
-export const privacyView = () => /* html */ `
+export const privacyView = () => `
   <div class="container page privacy-page">
     <div class="reveal">
       <h1 data-i18n="privacy.title">Privacy notice</h1>

@@ -12,9 +12,7 @@ export function initMobileNav() {
       burger.setAttribute("aria-expanded", open);
     });
 
-    /*
-     * Close the mobile navigation when a link is clicked.
-     */
+    // Close the mobile navigation when a link is clicked.
     navLinks.addEventListener("click", (e) => {
       if (e.target.tagName === "A") {
         burger.classList.remove("open");

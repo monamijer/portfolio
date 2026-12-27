@@ -1,7 +1,5 @@
-/**
- * main.js
- * Application bootstrap: routing, feature initialisation and page lifecycle.
- */
+// main.js
+// Application bootstrap: routing, feature initialisation and page lifecycle.
 import { Router } from "./router.js";
 import { currentRoute, assetUrl } from "./paths.js";
 import { setupNewsletter } from "./newsletter.js";
@@ -68,26 +66,19 @@ function updateCvLinks() {
 window.addEventListener("route:changed", ({ detail }) => {
   const currentPath = detail?.path || "/";
 
-  /*
-   * If we are leaving the home page, cancel any active
-   * typing animation.
-   */
+  // If we are leaving the home page, cancel any active
+  // typing animation.
   if (currentPath !== "/") {
     stopTypingEffect();
   }
 
-  /*
-   * Apply translations to the current DOM.
-   *
-   * This must happen before starting the typing effect so
-   * the typing animation uses the current language.
-   */
+  // Apply translations to the current DOM.
+  // This must happen before starting the typing effect so
+  // the typing animation uses the current language.
   i18n.applyTranslations();
   updateCvLinks();
 
-  /*
-   * Re-initialize page-specific functionality.
-   */
+  // Re-initialize page-specific functionality.
 
   updateScrollEffects();
 
@@ -95,17 +86,13 @@ window.addEventListener("route:changed", ({ detail }) => {
   setupProjectFilters();
   setupFormValidation();
 
-  /*
-   * Home page:
-   *
-   * Every time the home route is entered, create a fresh
-   * typing animation.
-   *
-   * This handles:
-   * - initial home page load
-   * - returning to home from another page
-   * - changing language while on the home page
-   */
+  // Home page:
+  // Every time the home route is entered, create a fresh
+  // typing animation.
+  // This handles:
+  // initial home page load
+  // returning to home from another page
+  // changing language while on the home page
   if (currentPath === "/") {
     setupTypingEffect();
   }

@@ -2,8 +2,8 @@ import { PROJECTS } from "../data.js";
 import { routeHref } from "../paths.js";
 import { studyStatus } from "../studies.js";
 
-/* ── Helper functions ───────────────────────────────────────── */
-/* ── Journey helpers ────────────────────────────────────────── */
+// Helper functions
+// Journey helpers
 export function studyLine() {
   const { level, field } = studyStatus();
   return `${level} · ${field}`;

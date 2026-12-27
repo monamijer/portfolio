@@ -1,8 +1,8 @@
 import { PROJECTS } from "../data.js";
 import { projectCard } from "./project-card.js";
 
-/* ── PROJECTS ───────────────────────────────────────────────── */
-export const projectsView = () => /* html */ `
+// PROJECTS
+export const projectsView = () => `
   <div class="container page">
     <div class="projects-header reveal">
       <span class="section-label" data-i18n="common.portfolio">Portfolio</span>

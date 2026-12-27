@@ -2,12 +2,12 @@ import { notFoundView } from "./not-found.js";
 import { routeHref } from "../paths.js";
 import { CASE_STUDIES } from "../case-studies.js";
 
-/* ── CASE STUDY (detailed project page) ─────────────────────── */
+// CASE STUDY (detailed project page)
 export const caseStudyView = (slug) => {
   const c = CASE_STUDIES[slug];
   if (!c) return notFoundView();
 
-  return /* html */ `
+  return `
   <div class="container page case-study">
     <a class="case-back" href="${routeHref("/projects")}">
       <i class="bi bi-arrow-left"></i> <span data-i18n="common.backToProjects">Back to projects</span>

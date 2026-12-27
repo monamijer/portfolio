@@ -28,34 +28,24 @@ export function initTheme() {
     }
   };
 
-  /*
-   * Check if the user has a saved theme preference.
-   */
+  // Check if the user has a saved theme preference.
   const savedTheme = localStorage.getItem("theme");
 
-  /*
-   * Detect whether it is night time.
-   *
-   * Night time is considered to be between 6 PM and 6 AM.
-   */
+  // Detect whether it is night time.
+  // Night time is considered to be between 6 PM and 6 AM.
   const isNightTime = () => {
     const hour = new Date().getHours();
 
     return hour < 6 || hour >= 18;
   };
 
-  /*
-   * Detect the system theme preference.
-   */
+  // Detect the system theme preference.
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-  /*
-   * Apply theme based on priority:
-   *
-   * 1. Saved user preference
-   * 2. System preference
-   * 3. Time of day
-   */
+  // Apply theme based on priority:
+  // 1. Saved user preference
+  // 2. System preference
+  // 3. Time of day
   if (savedTheme) {
     applyTheme(savedTheme === "dark", false);
   } else if (prefersDark) {
@@ -66,9 +56,7 @@ export function initTheme() {
     applyTheme(false, false);
   }
 
-  /*
-   * Listen for system theme changes.
-   */
+  // Listen for system theme changes.
   window
     .matchMedia("(prefers-color-scheme: dark)")
     .addEventListener("change", (e) => {
@@ -77,18 +65,14 @@ export function initTheme() {
       }
     });
 
-  /*
-   * Check every hour for time-based theme changes.
-   */
+  // Check every hour for time-based theme changes.
   setInterval(() => {
     if (!localStorage.getItem("theme")) {
       applyTheme(isNightTime());
     }
   }, 3600000);
 
-  /*
-   * Manual theme toggle.
-   */
+  // Manual theme toggle.
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const newTheme = document.documentElement.dataset.theme !== "dark";

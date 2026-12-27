@@ -1,8 +1,6 @@
-/**
- * case-studies.js
- * Content of the detailed project pages (route: /projects/<slug>/).
- * Plain data: edit the text here, the view in views.js renders it.
- */
+// case-studies.js
+// Content of the detailed project pages (route: /projects/<slug>/).
+// Plain data: edit the text here, the view in views.js renders it.
 
 import { assetUrl } from "./paths.js";
 

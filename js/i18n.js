@@ -1,7 +1,5 @@
-/**
- * i18n.js
- * Internationalization system with English, French, Swahili, Spanish, German and Lingala support.
- */
+// i18n.js
+// Internationalization system with English, French, Swahili, Spanish, German and Lingala support.
 
 import en from "./locales/en.js";
 import fr from "./locales/fr.js";
