@@ -1,4 +1,4 @@
-import { PROJECTS } from "../data.js";
+import { PROJECTS } from "../content/data.js";
 import { projectCard } from "./project-card.js";
 
 // PROJECTS

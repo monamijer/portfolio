@@ -1,8 +1,7 @@
-// case-studies.js
 // Content of the detailed project pages (route: /projects/<slug>/).
-// Plain data: edit the text here, the view in views.js renders it.
+// Plain data: edit the text here, the view in views/ renders it.
 
-import { assetUrl } from "./paths.js";
+import { assetUrl } from "../core/paths.js";
 
 export const CASE_STUDIES = {
   optimal: {

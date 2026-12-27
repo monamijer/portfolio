@@ -1,4 +1,4 @@
-import { watchForUpdates } from "../pwa-update.js";
+import { watchForUpdates } from "./pwa-update.js";
 
 export function registerServiceWorker() {
   if ("serviceWorker" in navigator) {
@@ -8,7 +8,7 @@ export function registerServiceWorker() {
         .then((registration) => {
           console.log("Service Worker registered:", registration.scope);
 
-          // A new version waits until the visitor chooses to reload (see pwa-update.js).
+          // A new version waits until the visitor chooses to reload (see features/pwa-update.js).
           watchForUpdates(registration);
         })
         .catch((error) => {

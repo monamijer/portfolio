@@ -1,10 +1,9 @@
-// main.js
 // Application bootstrap: routing, feature initialisation and page lifecycle.
-import { Router } from "./router.js";
-import { currentRoute, assetUrl } from "./paths.js";
-import { setupNewsletter } from "./newsletter.js";
-import { privacyView } from "./privacy.js";
-import { CASE_STUDIES } from "./case-studies.js";
+import { Router } from "./core/router.js";
+import { currentRoute, assetUrl } from "./core/paths.js";
+import { setupNewsletter } from "./features/newsletter.js";
+import { privacyView } from "./views/privacy.js";
+import { CASE_STUDIES } from "./content/case-studies.js";
 import {
   homeView,
   aboutView,
@@ -12,8 +11,8 @@ import {
   contactView,
   notFoundView,
   caseStudyView,
-} from "./views.js";
-import { i18n } from "./i18n.js";
+} from "./views/index.js";
+import { i18n } from "./i18n/index.js";
 import { initPreloader } from "./features/preloader.js";
 import { setupTypingEffect, stopTypingEffect } from "./features/typing-effect.js";
 import { initScrollEffects, updateScrollEffects } from "./features/scroll-effects.js";

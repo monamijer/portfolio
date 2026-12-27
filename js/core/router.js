@@ -1,4 +1,3 @@
-// router.js
 // Lightweight History API router (clean URLs under Vite's base path).
 // Maps "/path" → view render function. Legacy "#/path" URLs are redirected.
 

@@ -1,6 +1,6 @@
 import { notFoundView } from "./not-found.js";
-import { routeHref } from "../paths.js";
-import { CASE_STUDIES } from "../case-studies.js";
+import { routeHref } from "../core/paths.js";
+import { CASE_STUDIES } from "../content/case-studies.js";
 
 // CASE STUDY (detailed project page)
 export const caseStudyView = (slug) => {

@@ -1,4 +1,3 @@
-// paths.js
 // URL helpers for clean routes served under Vite's base (e.g. "/portfolio/").
 
 export const BASE = import.meta.env?.BASE_URL ?? "/portfolio/"; // fallback for Node scripts

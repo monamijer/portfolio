@@ -1,7 +1,6 @@
-// pwa-update.js
 // Tells the visitor when a new version of the site is ready and lets them choose when to reload.
 
-import { i18n } from "./i18n.js";
+import { i18n } from "../i18n/index.js";
 
 const CHECK_EVERY_MS = 60 * 60 * 1000; // look for a new version once an hour while the page stays open
 

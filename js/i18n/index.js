@@ -1,4 +1,3 @@
-// i18n.js
 // Internationalization system with English, French, Swahili, Spanish, German and Lingala support.
 
 import en from "./locales/en.js";

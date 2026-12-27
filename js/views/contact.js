@@ -1,4 +1,4 @@
-import { PROFILE } from "../data.js";
+import { PROFILE } from "../content/data.js";
 
 // CONTACT
 export const contactView = () => `

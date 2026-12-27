@@ -1,4 +1,3 @@
-// routes-meta.js
 // Per-route SEO metadata. Pure data (no Vite APIs) so that both the browser
 // router and the Node prerender script (scripts/prerender.mjs) can import it.
 

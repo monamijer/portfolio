@@ -1,4 +1,4 @@
-import { i18n } from "../i18n.js";
+import { i18n } from "../i18n/index.js";
 import { showToast } from "./reader-mode.js";
 
 export function initTheme() {

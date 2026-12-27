@@ -1,4 +1,4 @@
-import { i18n } from "../i18n.js";
+import { i18n } from "../i18n/index.js";
 
 let contactRevalidate = null;
 // One permanent listener: the global languageChanged handler below re-initialises the form while the

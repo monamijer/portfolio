@@ -1,4 +1,4 @@
-import { routeHref } from "../paths.js";
+import { routeHref } from "../core/paths.js";
 
 // 404 NOT FOUND
 export const notFoundView = () => `

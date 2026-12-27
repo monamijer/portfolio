@@ -69,7 +69,7 @@ Deployments are manual: **Actions → Build and deploy to GitHub Pages → Run w
 
 ## Use it as a template
 
-Fork it under the MIT license, then replace the personal content: `js/data.js`, `js/cv-content.js`, `js/case-studies.js`, the translations, the images in `public/` and the metadata in `index.html` and `js/routes-meta.js`.
+Fork it under the MIT license, then replace the personal content: `js/content/data.js`, `js/content/cv-content.js`, `js/content/case-studies.js`, the translations (`js/i18n/locales/`), the images in `public/` and the metadata in `index.html` and `js/core/routes-meta.js`.
 
 ## Community
 

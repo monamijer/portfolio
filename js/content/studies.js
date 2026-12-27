@@ -1,4 +1,3 @@
-// studies.js
 // Current studies, computed from the date so the level moves up on its own
 // each academic year (it starts in September). Pure module: no Vite APIs.
 // To correct it, edit the anchor ("this academic year I am in <level>") or

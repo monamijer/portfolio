@@ -1,4 +1,4 @@
-import { routeHref } from "../paths.js";
+import { routeHref } from "../core/paths.js";
 
 // Shared project card component
 export function projectCard(
