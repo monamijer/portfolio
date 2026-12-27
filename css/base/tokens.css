@@ -13,6 +13,11 @@
   --accent-2:  #3a5a40;   /* deep forest */
   --border:    rgba(26, 24, 20, 0.1);
 
+  /* Form states: 4.5:1 or better on --bg and --surface */
+  --color-error: #b3261e;
+  --color-warning: #8a5300;
+  --color-success: #2e7031;
+
   /* Typography */
   --font-display: 'Nunito', sans-serif;
   --font-body:    'Source Sans 3', sans-serif;
@@ -41,5 +46,8 @@
   --text:    #f0ede8;
   --muted:   #8a8680;
   --border:  rgba(240, 237, 232, 0.1);
+  --color-error: #ff8a80;
+  --color-warning: #ffb74d;
+  --color-success: #81c784;
 }
 

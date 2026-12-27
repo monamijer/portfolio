@@ -8,14 +8,14 @@
 /* Valid/Invalid states */
 .form-group input.valid,
 .form-group textarea.valid {
-  border-color: #4caf50;
-  background: rgba(76, 175, 80, 0.05);
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 5%, transparent);
 }
 
 .form-group input.invalid,
 .form-group textarea.invalid {
-  border-color: #f44336;
-  background: rgba(244, 67, 54, 0.05);
+  border-color: var(--color-error);
+  background: color-mix(in srgb, var(--color-error) 5%, transparent);
   animation: shake 0.3s ease;
 }
 
@@ -23,7 +23,7 @@
 .error-message {
   display: none;
   font-size: 0.75rem;
-  color: #f44336;
+  color: var(--color-error);
   margin-top: 4px;
   font-weight: 500;
 }
@@ -43,11 +43,11 @@
 }
 
 .char-counter.warning {
-  color: #ff9800;
+  color: var(--color-warning);
 }
 
 .char-counter.danger {
-  color: #f44336;
+  color: var(--color-error);
   font-weight: 600;
 }
 
@@ -70,12 +70,12 @@
 
 .form-group input.valid:focus,
 .form-group textarea.valid:focus {
-  border-color: #4caf50;
+  border-color: var(--color-success);
 }
 
 .form-group input.invalid:focus,
 .form-group textarea.invalid:focus {
-  border-color: #f44336;
+  border-color: var(--color-error);
 }
 
 /* Success/error icons */
@@ -93,11 +93,11 @@
 }
 
 .form-group .validation-icon.success {
-  color: #4caf50;
+  color: var(--color-success);
 }
 
 .form-group .validation-icon.error {
-  color: #f44336;
+  color: var(--color-error);
 }
 
 /* Shake animation */
@@ -121,10 +121,10 @@
 /* Dark mode adjustments */
 [data-theme="dark"] .form-group input.valid,
 [data-theme="dark"] .form-group textarea.valid {
-  background: rgba(76, 175, 80, 0.1);
+  background: color-mix(in srgb, var(--color-success) 10%, transparent);
 }
 
 [data-theme="dark"] .form-group input.invalid,
 [data-theme="dark"] .form-group textarea.invalid {
-  background: rgba(244, 67, 54, 0.1);
+  background: color-mix(in srgb, var(--color-error) 10%, transparent);
 }
