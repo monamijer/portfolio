@@ -7,7 +7,7 @@
 
 import PDFDocument from "pdfkit";
 import { createWriteStream, mkdirSync } from "node:fs";
-import { buildCv } from "../js/cv-content.js";
+import { buildCv } from "../js/content/cv-content.js";
 
 const ACCENT = "#c8602a";
 const INK = "#1a1814";
