@@ -1,0 +1,13 @@
+/* =============================================================
+   LAYOUT HELPERS
+   ============================================================= */
+.container {
+  width: min(var(--max-w), 100% - 3rem);
+  margin-inline: auto;
+}
+
+.page {
+  padding-block: var(--space-xl);
+  flex: 1;
+}
+

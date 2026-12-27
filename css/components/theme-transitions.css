@@ -1,0 +1,28 @@
+/* =============================================================
+   SMOOTH THEME TRANSITIONS
+   ============================================================= */
+
+
+/* Smooth transitions for theme-dependent elements */
+#navbar,
+#footer,
+.info-grid,
+.form-group input,
+.form-group textarea {
+  transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+/* These also move on hover or fade when filtered: keep transform and opacity. */
+.project-card,
+.service-card,
+.btn {
+  transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease,
+              transform var(--dur) var(--ease), opacity var(--dur) ease;
+}
+
+/* Theme change animation */
+.theme-transitioning * {
+  transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease !important;
+}
+
+

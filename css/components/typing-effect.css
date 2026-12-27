@@ -1,0 +1,59 @@
+/* =============================================================
+   TYPING EFFECT
+   ============================================================= */
+.typing-container {
+  display: inline-block;
+  position: relative;
+  min-height: 2em; /* reserve two lines: no layout shift while typing */
+}
+
+#typing-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+#typing-text .accent {
+  color: var(--accent-text);
+}
+
+/* Cursor styles */
+.typing-cursor {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--accent-text);
+  animation: blink 0.7s infinite;
+  margin-left: 2px;
+}
+
+/* Hide cursor when typing is complete */
+.typing-cursor.hidden {
+  display: none;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Dark mode */
+[data-theme="dark"] #typing-text {
+  color: var(--text);
+}
+
+[data-theme="dark"] .typing-cursor {
+  color: var(--accent-text);
+}
+
+/* Respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+  }
+}
