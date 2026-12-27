@@ -12,7 +12,7 @@
 
 ## About
 
-The source code for my personal portfolio: a place for my projects, skills, learning journey, and CV. Built with **vanilla JavaScript, semantic HTML, and modular CSS**—powered by Vite, with no runtime npm dependencies.
+The source code for my personal portfolio: projects, skills, learning journey, and CV. Built with **vanilla JavaScript, HTML, and CSS**, powered by Vite.
 
 ## What’s inside
 
@@ -28,6 +28,10 @@ The source code for my personal portfolio: a place for my projects, skills, lear
 <div align="center">
   <img src="https://skillicons.dev/icons?i=js,html,css,vite,nodejs,git,github&theme=light" alt="JavaScript, HTML, CSS, Vite, Node.js, Git, and GitHub" />
 </div>
+
+## Fork this project
+
+[Create your own fork](https://github.com/monamijer/portfolio/fork) to get a separate copy. Use it to learn, experiment, or build your own portfolio without changing the original.
 
 ## Run locally
 
@@ -61,11 +65,7 @@ index.html           App entry point
 
 ## Deployment
 
-The site deploys to GitHub Pages when I manually run **Actions → Build and deploy to GitHub Pages** on `main`. Pull requests run the build without publishing. Run deployment again to refresh the CV build date.
-
-## Make it your own
-
-Fork the repository, then update the content in `js/content/`, translations in `js/i18n/locales/`, assets in `public/`, and site metadata in `index.html` and `js/core/routes-meta.js`.
+Deploy to GitHub Pages manually: **Actions → Build and deploy to GitHub Pages → Run workflow** on `main`. Pull requests only run the build.
 
 ## GitHub activity
 
