@@ -11,7 +11,7 @@
   --accent-text:   #a8481b; /* AA on light surfaces */
   --accent-strong: #a8481b; /* AA behind white text */
   --accent-2:  #3a5a40;   /* deep forest */
-  --border:    rgba(26, 24, 20, 0.1);
+  --border:    rgb(26 24 20 / 10%);
 
   /* Form states: 4.5:1 or better on --bg and --surface */
   --color-error: #b3261e;
@@ -45,7 +45,7 @@
   --surface: #1e1c1a;
   --text:    #f0ede8;
   --muted:   #8a8680;
-  --border:  rgba(240, 237, 232, 0.1);
+  --border:  rgb(240 237 232 / 10%);
   --color-error: #ff8a80;
   --color-warning: #ffb74d;
   --color-success: #81c784;
