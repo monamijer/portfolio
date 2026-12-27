@@ -29,6 +29,6 @@
 /* Dark mode enhancement */
 [data-theme="dark"] .scroll-progress {
   background: linear-gradient(90deg, var(--accent), #f0ede8);
-  box-shadow: 0 0 10px rgba(200, 96, 42, 0.5);
+  box-shadow: 0 0 10px rgb(200 96 42 / 50%);
 }
 

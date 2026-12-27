@@ -56,5 +56,5 @@
 
 /* Dark mode adjustments */
 [data-theme="dark"] .not-found-code {
-  text-shadow: 0 0 30px rgba(200, 96, 42, 0.3);
+  text-shadow: 0 0 30px rgb(200 96 42 / 30%);
 }
