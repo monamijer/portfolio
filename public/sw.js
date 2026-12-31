@@ -1,8 +1,3 @@
-/**
- * sw.js
- * Service Worker for offline support and caching.
- */
-
 // The build replaces "dev" with the version of package.json (scripts/prerender.mjs), so every release
 // changes this file: browsers then see a new service worker and show the update banner.
 const VERSION = "dev";
